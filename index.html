@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -16,11 +17,11 @@
             height:auto;
             min-height:100vh;
             padding:10px;
-            box-sizing:border-box; 
+            box-sizing:border-box;
         }
 
         .container {
-            position:relative; 
+            position:relative;
             width:90%;
             max-width:600px;
             background:rgba(255,255,255,0.1);
@@ -51,7 +52,7 @@
         .play { background:#00e6a7; color:#000; }
         .next { background:#3498db; color:white; }
         .copy { background:#f39c12; color:#000; }
-        .mail { background:#ff6f61; color:white; display:none; } /* 初期は非表示 */
+        .mail { background:#ff6f61; color:white; display:none; }
 
         textarea {
             width:100%;
@@ -64,18 +65,18 @@
             resize:none;
         }
 
-        .count { 
-            text-align:right; 
-            font-size:14px; 
-            margin-top:5px; 
+        .count {
+            text-align:right;
+            font-size:14px;
+            margin-top:5px;
         }
-        
-        #copyMessage { 
-            margin-top:10px; 
-            font-size:14px; 
-            color:#00ffcc; 
-            text-align:center; 
-            display:none; 
+
+        #copyMessage {
+            margin-top:10px;
+            font-size:14px;
+            color:#00ffcc;
+            text-align:center;
+            display:none;
         }
 
         select {
@@ -108,7 +109,6 @@
             padding:20px 20px 40px;
             transition:0.3s;
             z-index:9999;
-
             overflow-y:auto;
             box-shadow:-5px 0 20px rgba(0,0,0,0.5);
         }
@@ -128,11 +128,11 @@
             color:white;
             font-size:18px;
             font-weight:bold;
-
             display:flex;
             justify-content:center;
             align-items:center;
         }
+
         #manualSide p {
             margin:2px 0;
             line-height:1.4;
@@ -145,6 +145,7 @@
             margin-bottom:2px;
             font-size:15px;
         }
+
         .closeBtn {
             position:absolute;
             top:10px;
@@ -157,7 +158,6 @@
             color:white;
             font-size:18px;
             cursor:pointer;
-
             display:flex;
             justify-content:center;
             align-items:center;
@@ -169,6 +169,7 @@
 <div class="container">
     <h2>📝 指示メモトレーニング</h2>
     <button class="manualBtn" onclick="toggleManual()">？</button>
+
     <div id="problemNo">問題：1</div>
 
     <!-- 再生スピード選択 -->
@@ -179,27 +180,42 @@
 
     <!-- 音声再生ボタン -->
     <button class="play" onclick="playVoice()">▶ 指示を聞く</button>
-    <div class="count">再生：<span id="count">0</span>/3</div>
+
+    <!-- 再生回数表示（変更箇所） -->
+    <div class="count">
+        この問題で「指示を聞く」を押した回数：
+        <span id="count">0</span>/3回
+    </div>
 
     <!-- メモ入力欄 -->
     <textarea id="memo" placeholder="ここにメモを入力"></textarea>
 
     <!-- ChatGPTを開く -->
-    <div id="openChatGPT" onclick="openChatGPTTab()">初回クリックでChatGPTを開く</div>
+    <div id="openChatGPT" onclick="openChatGPTTab()">
+        初回クリックでChatGPTを開く
+    </div>
 
     <!-- ChatGPTコピー -->
-    <button class="copy" id="copyToChatGPT">問題＋メモをコピーしてChatGPTに送信</button>
-    <div id="copyMessage">コピーしました！ChatGPTタブに貼り付けて送信してください。</div>
+    <button class="copy" id="copyToChatGPT">
+        問題＋メモをコピーしてChatGPTに送信
+    </button>
+
+    <div id="copyMessage">
+        コピーしました！ChatGPTタブに貼り付けて送信してください。
+    </div>
 
     <!-- 次の問題へ -->
     <button class="next" onclick="nextProblem()">次の問題へ</button>
 
     <!-- 職員へ送信ボタン（最終問題後に表示） -->
-    <button class="mail" id="sendMailBtn" onclick="sendMail()">職員に送信</button>
+    <button class="mail" id="sendMailBtn" onclick="sendMail()">
+        職員に送信
+    </button>
 </div>
 
 <div id="manualSide">
     <button class="closeBtn" onclick="toggleManual()">×</button>
+
     <h2>📘 使い方</h2>
 
     <p><b>【音声スピードの変更】</b></p>
@@ -234,7 +250,6 @@
     <p>別タブでGMAILが起動します。</p>
     <p>件名：（ご自身のお名前）をご自身のお名前に変更 例：（山田）</p>
     <p>宛先：nippou@apple-osaka.com に送信してください。</p>
-
 </div>
 
 <script>
@@ -307,12 +322,12 @@
      * 変数定義 *
      *************/
     let count=0;                     // 再生回数カウント
-    let LIMIT=3;                      // 最大再生回数
-    let problemIndex=0;               // 現在の問題番号
-    let currentProblem;               // 現在の問題
-    let completedAnswers=[];          // 利用者が書いたメモを格納
-    let audioPlayer = new Audio();    // 音声再生用
-    let mailButtonShown = false;      // 職員送信ボタン表示済みフラグ
+    let LIMIT=3;                     // 最大再生回数
+    let problemIndex=0;              // 現在の問題番号
+    let currentProblem;              // 現在の問題
+    let completedAnswers=[];         // 利用者が書いたメモを格納
+    let audioPlayer = new Audio();   // 音声再生用
+    let mailButtonShown = false;     // 職員送信ボタン表示済みフラグ
 
     /*************
      * 配列をシャッフル *
@@ -337,14 +352,20 @@
             alert("再生は3回まで！");
             return;
         }
+
         count++;
         document.getElementById("count").innerText = count;
 
         audioPlayer.pause();
         audioPlayer.currentTime = 0;
-        if(currentProblem.audio) audioPlayer.src = currentProblem.audio;
 
-        audioPlayer.playbackRate = parseFloat(document.getElementById("speedSelect").value);
+        if(currentProblem.audio) {
+            audioPlayer.src = currentProblem.audio;
+        }
+
+        audioPlayer.playbackRate =
+            parseFloat(document.getElementById("speedSelect").value);
+
         audioPlayer.play();
     }
 
@@ -355,13 +376,19 @@
         saveCurrentMemo(); // 現在の問題のメモを保存
 
         problemIndex++;
-        if(problemIndex >= shuffledProblems.length) problemIndex = 0;
+
+        if(problemIndex >= shuffledProblems.length) {
+            problemIndex = 0;
+        }
 
         currentProblem = shuffledProblems[problemIndex];
-        document.getElementById("problemNo").innerText = "問題：" + (problemIndex+1);
+
+        document.getElementById("problemNo").innerText =
+            "問題：" + (problemIndex+1);
 
         count = 0;
         document.getElementById("count").innerText = 0;
+
         document.getElementById("memo").value = "";
         document.getElementById("copyMessage").style.display = "none";
     }
@@ -371,17 +398,30 @@
      * 最終問題終了後にメール送信ボタン表示
      *************/
     function saveCurrentMemo(){
+
         // 未追加の場合のみ配列に追加
         if(completedAnswers.length <= problemIndex){
-            const memoText = document.getElementById("memo").value.trim();
+
+            const memoText =
+                document.getElementById("memo").value.trim();
+
             completedAnswers.push(
-                `【問題 ${problemIndex+1}】\n${currentProblem.text}\n\n【メモ】\n${memoText}`
+                `【問題 ${problemIndex+1}】
+${currentProblem.text}
+
+【指示を聞いた回数】
+${count}回
+
+【メモ】
+${memoText}`
             );
         }
 
         // 最終問題終了時に職員送信ボタン表示
         if(problemIndex === 2 && !mailButtonShown){
+
             document.getElementById("sendMailBtn").style.display = "block";
+
             mailButtonShown = true;
         }
     }
@@ -390,15 +430,34 @@
      * ChatGPTへコピー
      *************/
     document.getElementById("copyToChatGPT").addEventListener("click", ()=>{
+
         const problemText = currentProblem.text;
         const memoText = document.getElementById("memo").value;
 
-        const fullText = `上司指示トレーニングです。\n\n【問題】\n${problemText}\n\n【あなたのメモ】\n${memoText}\n\n【お願い】\n- 上のメモを100点満点で採点してください\n- 不足している指示や間違いを指摘してください\n- 文章はまったく同じでなくてもいいです要点だけしっかり押さえられてれば\n- 良い点や改善点もコメントしてください\n- 点数とコメントを必ず書いてください`;
+        const fullText =
+`上司指示トレーニングです。
+
+【問題】
+${problemText}
+
+【あなたのメモ】
+${memoText}
+
+【お願い】
+- 上のメモを100点満点で採点してください
+- 不足している指示や間違いを指摘してください
+- 文章はまったく同じでなくてもいいです要点だけしっかり押さえられてれば
+- 良い点や改善点もコメントしてください
+- 点数とコメントを必ず書いてください`;
 
         navigator.clipboard.writeText(fullText).then(()=>{
+
             document.getElementById("copyMessage").style.display = "block";
+
         }).catch(()=>{
+
             alert("コピーに失敗しました。ブラウザの許可を確認してください");
+
         });
     });
 
@@ -406,25 +465,45 @@
      * 職員にメール送信
      *************/
     function sendMail(){
-        const subject = encodeURIComponent("指示メモトレーニングの結果（ご自身のお名前）");
-        const body = encodeURIComponent(completedAnswers.join("\n\n"));
-        window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=&su=${subject}&body=${body}`);
+
+        const subject = encodeURIComponent(
+            "指示メモトレーニングの結果（ご自身のお名前）"
+        );
+
+        const body = encodeURIComponent(
+            completedAnswers.join("\n\n")
+        );
+
+        window.open(
+            `https://mail.google.com/mail/?view=cm&fs=1&to=&su=${subject}&body=${body}`
+        );
     }
 
     /*************
      * ChatGPTタブを開く
      *************/
     let chatGPTWindow = null;
+
     function openChatGPTTab(){
+
         if(!chatGPTWindow || chatGPTWindow.closed){
-            chatGPTWindow = window.open("https://chat.openai.com/", "_blank");
+
+            chatGPTWindow = window.open(
+                "https://chat.openai.com/",
+                "_blank"
+            );
+
         } else {
+
             chatGPTWindow.focus();
+
         }
     }
 
     function toggleManual(){
+
         const panel = document.getElementById("manualSide");
+
         panel.classList.toggle("active");
     }
 </script>
